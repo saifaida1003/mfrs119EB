@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MFRS 119 Master: Ultimate Exam Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .card-gradient { background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%); }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <!-- Header -->
+    <header class="card-gradient text-white py-12 px-6 shadow-xl">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="text-4xl font-black mb-3"><i class="fas fa-chart-line mr-4"></i>MFRS 119 Pro Master</h1>
+            <p class="text-blue-100 text-lg">Comprehensive Exam Toolkit: Theory (30 Questions) & Detailed DB Application.</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50 border-b">
+        <div class="max-w-6xl mx-auto flex">
+            <button onclick="showTab('facts')" class="tab-btn flex-1 px-4 py-5 font-bold text-blue-600 border-b-4 border-blue-600 hover:bg-blue-50 transition">THEORY NAVIGATOR</button>
+            <button onclick="showTab('calculator')" class="tab-btn flex-1 px-4 py-5 font-bold text-slate-500 hover:text-blue-600 transition">DB WORKINGS (APPL)</button>
+            <button onclick="showTab('quiz')" class="tab-btn flex-1 px-4 py-5 font-bold text-slate-500 hover:text-blue-600 transition">30-QUESTION QUIZ</button>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-10">
+
+        <!-- 1. THEORY NAVIGATOR -->
+        <div id="facts" class="tab-content active space-y-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Short Term -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-t-8 border-emerald-500">
+                    <h3 class="text-xl font-bold mb-4">Short-Term</h3>
+                    <ul class="text-xs space-y-2 text-slate-700">
+                        <li><i class="fas fa-check text-emerald-500 mr-2"></i>Wages, salaries, bonuses.</li>
+                        <li><i class="fas fa-check text-emerald-500 mr-2"></i>Paid leave (expected < 12m).</li>
+                        <li class="font-bold pt-2">No discounting required.</li>
+                    </ul>
+                </div>
+                <!-- Post Employment -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-t-8 border-blue-500">
+                    <h3 class="text-xl font-bold mb-4">Post-Employment</h3>
+                    <ul class="text-xs space-y-2 text-slate-700">
+                        <li><i class="fas fa-check text-blue-500 mr-2"></i>Pensions & Life Insurance.</li>
+                        <li><i class="fas fa-check text-blue-500 mr-2"></i>DC: Risk with employee.</li>
+                        <li><i class="fas fa-check text-blue-500 mr-2"></i>DB: Risk with employer.</li>
+                    </ul>
+                </div>
+                <!-- Long Term -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-t-8 border-orange-500">
+                    <h3 class="text-xl font-bold mb-4">Other Long-Term</h3>
+                    <ul class="text-xs space-y-2 text-slate-700">
+                        <li><i class="fas fa-check text-orange-500 mr-2"></i>Long-service/Jubilee.</li>
+                        <li class="font-bold pt-2">Remeasurements go to P&L (not OCI).</li>
+                    </ul>
+                </div>
+                <!-- Termination -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border-t-8 border-rose-500">
+                    <h3 class="text-xl font-bold mb-4">Termination</h3>
+                    <ul class="text-xs space-y-2 text-slate-700">
+                        <li><i class="fas fa-check text-rose-500 mr-2"></i>Recognize when offer can't be withdrawn.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. DB APPLICATION -->
+        <div id="calculator" class="tab-content space-y-8">
+            <div class="bg-white p-8 rounded-2xl shadow-lg border">
+                <h2 class="text-2xl font-black mb-8">Defined Benefit (DB) Detailed Workings</h2>
+                
+                <div class="grid lg:grid-cols-2 gap-10">
+                    <!-- Inputs -->
+                    <div class="space-y-4 bg-slate-50 p-6 rounded-xl">
+                        <h4 class="font-bold text-sm uppercase text-slate-500">Manual Data Entry</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <label class="block"><span class="text-[10px] font-bold">Open. PV Obligation</span><input type="number" id="opv" class="w-full border p-2 rounded text-sm" value="1000000"></label>
+                            <label class="block"><span class="text-[10px] font-bold">Open. FV Plan Assets</span><input type="number" id="ofv" class="w-full border p-2 rounded text-sm" value="800000"></label>
+                            <label class="block"><span class="text-[10px] font-bold">Current Service Cost</span><input type="number" id="csc" class="w-full border p-2 rounded text-sm" value="150000"></label>
+                            <label class="block"><span class="text-[10px] font-bold">Discount Rate (%)</span><input type="number" id="rate" class="w-full border p-2 rounded text-sm" value="5"></label>
+                            <label class="block"><span class="text-[10px] font-bold">Benefits Paid</span><input type="number" id="bp" class="w-full border p-2 rounded text-sm" value="50000"></label>
+                            <label class="block"><span class="text-[10px] font-bold">Contributions Paid</span><input type="number" id="cp" class="w-full border p-2 rounded text-sm" value="90000"></label>
+                            <label class="block"><span class="text-[10px] font-bold">Closing PV Obligation</span><input type="number" id="cpv" class="w-full border p-2 rounded text-sm" value="1200000"></label>
+                            <label class="block"><span class="text-[10px] font-bold">Closing FV Plan Assets</span><input type="number" id="cfv" class="w-full border p-2 rounded text-sm" value="950000"></label>
+                        </div>
+                        <button onclick="calculateEverything()" class="w-full bg-blue-700 text-white font-bold py-3 rounded-lg shadow-lg hover:bg-blue-800">RE-CALCULATE ALL</button>
+                    </div>
+
+                    <!-- Workings Display -->
+                    <div class="space-y-6">
+                        <div class="p-6 bg-white border-2 border-dashed border-blue-200 rounded-xl">
+                            <h4 class="font-bold text-blue-800 mb-4 uppercase text-xs">Jalan Kira (Workings)</h4>
+                            <div id="workingSteps" class="text-xs font-mono space-y-3">
+                                <!-- Steps injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Presentation -->
+                <div class="mt-10 grid md:grid-cols-2 gap-6">
+                    <div class="bg-slate-900 text-white p-6 rounded-xl">
+                        <h4 class="text-blue-400 font-bold text-xs uppercase mb-4">SOPL & OCI Presentation</h4>
+                        <div id="presentationSOPL" class="space-y-2 text-sm"></div>
+                    </div>
+                    <div class="bg-white border p-6 rounded-xl shadow-sm">
+                        <h4 class="text-slate-500 font-bold text-xs uppercase mb-4">SOFP Presentation</h4>
+                        <div id="presentationSOFP" class="space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. QUIZ -->
+        <div id="quiz" class="tab-content space-y-6">
+            <div class="max-w-3xl mx-auto bg-white p-10 rounded-2xl shadow-xl border">
+                <div class="flex justify-between items-center mb-6">
+                    <span id="qNumber" class="text-blue-600 font-black">Question 1/30</span>
+                    <span id="scoreTracker" class="text-slate-400 text-xs font-bold">Score: 0</span>
+                </div>
+                <div id="questionArea">
+                    <h2 id="questionText" class="text-xl font-bold mb-8">Loading...</h2>
+                    <div id="options" class="grid gap-3"></div>
+                </div>
+                <div id="feedback" class="mt-6 p-4 rounded-xl hidden"></div>
+                <button id="nextBtn" onclick="nextQuestion()" class="mt-6 hidden w-full bg-slate-800 text-white py-4 rounded-lg font-bold">NEXT QUESTION</button>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // TAB LOGIC
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('text-blue-600', 'border-blue-600', 'border-b-4', 'bg-blue-50'));
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('text-blue-600', 'border-blue-600', 'border-b-4');
+        }
+
+        // DB CALCULATION
+        function calculateEverything() {
+            const opv = parseFloat(document.getElementById('opv').value);
+            const ofv = parseFloat(document.getElementById('ofv').value);
+            const csc = parseFloat(document.getElementById('csc').value);
+            const rate = parseFloat(document.getElementById('rate').value) / 100;
+            const bp = parseFloat(document.getElementById('bp').value);
+            const cp = parseFloat(document.getElementById('cp').value);
+            const cpv = parseFloat(document.getElementById('cpv').value);
+            const cfv = parseFloat(document.getElementById('cfv').value);
+
+            // Calculation Steps
+            const intCost = opv * rate;
+            const intInc = ofv * rate;
+            const netInt = intCost - intInc;
+
+            // 1. PV Obligation Actuarial Gain/Loss
+            const expectedClosingPV = opv + csc + intCost - bp;
+            const actGainLossPV = cpv - expectedClosingPV; // Positive means Loss
+
+            // 2. FV Plan Asset Actuarial Gain/Loss
+            const expectedClosingFV = ofv + intInc + cp - bp;
+            const actGainLossFV = cfv - expectedClosingFV; // Positive means Gain
+
+            const totalRemeasurement = actGainLossPV - actGainLossFV; // Net Loss (if positive)
+
+            // Workings UI
+            const workings = document.getElementById('workingSteps');
+            workings.innerHTML = `
+                <div class="border-b pb-2">
+                    <p class="text-blue-600 font-bold underline">1. PV of Obligation (Working)</p>
+                    <p>Opening PV: ${opv.toLocaleString()}</p>
+                    <p>+ Current Service Cost: ${csc.toLocaleString()}</p>
+                    <p>+ Interest Cost (${opv} x ${rate}): ${intCost.toLocaleString()}</p>
+                    <p>- Benefits Paid: (${bp.toLocaleString()})</p>
+                    <p class="text-slate-400">= Expected PV: ${expectedClosingPV.toLocaleString()}</p>
+                    <p class="font-bold text-rose-600">Actuarial Gain/Loss (Balancing Fig): ${(actGainLossPV).toLocaleString()} ${actGainLossPV > 0 ? ' (Loss)' : ' (Gain)'}</p>
+                    <p class="font-bold">Actual Closing PV: ${cpv.toLocaleString()}</p>
+                </div>
+                <div class="pt-2">
+                    <p class="text-blue-600 font-bold underline">2. FV of Plan Assets (Working)</p>
+                    <p>Opening FV: ${ofv.toLocaleString()}</p>
+                    <p>+ Interest Income (${ofv} x ${rate}): ${intInc.toLocaleString()}</p>
+                    <p>+ Contributions: ${cp.toLocaleString()}</p>
+                    <p>- Benefits Paid: (${bp.toLocaleString()})</p>
+                    <p class="text-slate-400">= Expected FV: ${expectedClosingFV.toLocaleString()}</p>
+                    <p class="font-bold text-emerald-600">Actuarial Gain/Loss (Balancing Fig): ${(actGainLossFV).toLocaleString()} ${actGainLossFV > 0 ? ' (Gain)' : ' (Loss)'}</p>
+                    <p class="font-bold">Actual Closing FV: ${cfv.toLocaleString()}</p>
+                </div>
+            `;
+
+            // Presentation UI
+            document.getElementById('presentationSOPL').innerHTML = `
+                <div class="flex justify-between"><span>Current Service Cost</span><span class="text-rose-400">${csc.toLocaleString()}</span></div>
+                <div class="flex justify-between"><span>Net Interest Expense</span><span class="text-rose-400">${netInt.toLocaleString()}</span></div>
+                <div class="flex justify-between font-bold border-t pt-2"><span>Total in P&L</span><span>${(csc + netInt).toLocaleString()}</span></div>
+                <div class="mt-4 pt-4 border-t border-slate-700">
+                    <p class="text-blue-300 font-bold mb-1">Other Comprehensive Income (OCI)</p>
+                    <div class="flex justify-between"><span>Remeasurement Loss/(Gain)</span><span>${totalRemeasurement.toLocaleString()}</span></div>
+                </div>
+            `;
+
+            const netLiab = cpv - cfv;
+            document.getElementById('presentationSOFP').innerHTML = `
+                <p class="text-[10px] text-slate-500 font-bold uppercase">Non-Current Liability / Asset</p>
+                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-lg mt-2">
+                    <span class="font-bold">Net Defined Benefit ${netLiab >= 0 ? 'Liability' : 'Asset'}</span>
+                    <span class="text-xl font-black text-blue-800">${Math.abs(netLiab).toLocaleString()}</span>
+                </div>
+            `;
+        }
+
+        // QUIZ DATA (30 QUESTIONS)
+        const quizData = [
+            {q: "Short-term employee benefits are expected to be settled within ___ months after reporting period.", a: ["12", "6", "24", "18"], c: 0, r: "Expected to be settled wholly within 12 months."},
+            {q: "Which of the following is NOT a short-term benefit?", a: ["Wages", "Medical care", "Retirement pension", "Annual leave"], c: 2, r: "Pension is a post-employment benefit."},
+            {q: "In a Defined Contribution (DC) plan, the actuarial risk falls on:", a: ["Employer", "Employee", "Government", "Auditor"], c: 1, r: "Employee bears the risk in DC plans."},
+            {q: "In a Defined Benefit (DB) plan, the actuarial risk falls on:", a: ["Employee", "Entity / Employer", "Trustees", "Bank"], c: 1, r: "Entity bears the risk as they guarantee the benefit."},
+            {q: "Short-term benefits are measured on an ________ basis.", a: ["Discounted", "Undiscounted", "Amortized", "Fair value only"], c: 1, r: "Because they are short-term, no discounting is required."},
+            {q: "Which component is recognized in OCI for DB plans?", a: ["Service Cost", "Net Interest", "Remeasurements", "Past Service Cost"], c: 2, r: "Remeasurements (actuarial G/L) go to OCI."},
+            {q: "Net interest in a DB plan is calculated by multiplying _____ by the discount rate.", a: ["Opening Net Liability", "Closing PV Obligation", "Service Cost", "Expected Return"], c: 0, r: "Net interest = (Op. PV - Op. FV) x Discount Rate."},
+            {q: "Past Service Cost is recognized as an expense at which date?", a: ["Over 10 years", "When plan is amended", "When employee retires", "In OCI"], c: 1, r: "Recognized immediately when plan amendment occurs."},
+            {q: "Remeasurements recognized in OCI are _______ reclassified to P&L.", a: ["Always", "Never", "Sometimes", "After 5 years"], c: 1, r: "MFRS 119 prohibits reclassification from OCI to P&L."},
+            {q: "Termination benefits are recognized when the entity can no longer ______ the offer.", a: ["Withdraw", "Increase", "Describe", "Fund"], c: 0, r: "Recognition occurs when the offer becomes binding."},
+            {q: "Other long-term benefits remeasurements are recognized in:", a: ["OCI", "P&L", "Equity", "Deferred Assets"], c: 1, r: "For 'Other Long-term', all items go to P&L."},
+            {q: "Accumulating compensated absences can be:", a: ["Carried forward", "Lost", "Only used in current year", "Ignored"], c: 0, r: "They can be carried forward for use in future periods."},
+            {q: "The discount rate for DB plans should reflect market yields of:", a: ["High-quality corporate bonds", "Savings accounts", "Gold price", "Inflation rate"], c: 0, r: "Use high-quality corporate bonds or government bonds."},
+            {q: "A DB plan is 'overfunded' if:", a: ["PV Obligation > FV Assets", "FV Assets > PV Obligation", "PV Obligation = 0", "Contributions = 0"], c: 1, r: "Assets exceed obligations."},
+            {q: "The 'Asset Ceiling' is the PV of any ________ available in the form of refunds.", a: ["Economic benefits", "Taxes", "Debts", "Interest"], c: 0, r: "Asset ceiling limits the asset recognized to economic benefits available."},
+            {q: "Medical care provided to active employees is a:", a: ["Short-term benefit", "Post-employment", "Termination", "Long-term"], c: 0, r: "It is a short-term benefit."},
+            {q: "Defined contribution accounting is straightforward because:", a: ["No actuarial assumptions", "It uses OCI", "It is expensive", "It involves bonds"], c: 0, r: "Obligation is simply the contribution for the period."},
+            {q: "Actuarial gains/losses arise from changes in:", a: ["Actuarial assumptions", "Tax laws", "Bank name", "Office address"], c: 0, r: "Changes in assumptions like mortality or salary growth."},
+            {q: "Plan assets exclude:", a: ["Stocks", "Bonds", "Non-transferable financial instruments held by entity", "Cash"], c: 2, r: "Must be held by a legally separate fund."},
+            {q: "Interest cost in DB plan increases the:", a: ["Plan Assets", "PV of Obligation", "OCI", "Share Capital"], c: 1, r: "Interest cost represents the increase in PV due to passage of time."},
+            {q: "Interest income in DB plan increases the:", a: ["FV of Plan Assets", "PV of Obligation", "Tax Liability", "Dividends"], c: 0, r: "Expected return increases the assets."},
+            {q: "Profit-sharing and bonus plans are recognized only when there is a _____ obligation.", a: ["Legal or Constructive", "Social", "Optional", "Future"], c: 0, r: "Requires a present legal or constructive obligation."},
+            {q: "Termination benefits do not provide an entity with future ______.", a: ["Economic benefits", "Liabilities", "Employees", "Tax"], c: 0, r: "They are for ending service, not future work."},
+            {q: "Multi-employer plans are treated as DC or DB based on:", a: ["The terms of the plan", "Number of employees", "Location", "Company size"], c: 0, r: "Depends on whether the entity is exposed to actuarial risks."},
+            {q: "Non-accumulating absences:", a: ["Do not carry forward", "Carry forward 1 year", "Go to OCI", "Are liabilities"], c: 0, r: "They lapse if not used."},
+            {q: "The movement in PV Obligation includes:", a: ["Service cost & Interest", "Sales", "Depreciation", "Rent"], c: 0, r: "Core movements in DB obligation."},
+            {q: "Expected return on assets is now replaced by ________ in MFRS 119.", a: ["Net Interest approach", "Market approach", "Historical cost", "Zero"], c: 0, r: "Interest income uses the same discount rate as the obligation."},
+            {q: "If an entity pays a termination benefit, it must recognize an _______ immediately.", a: ["Expense", "Asset", "Revenue", "Equity"], c: 0, r: "It is an immediate charge to P&L."},
+            {q: "MFRS 119 objective is to ensure costs are recognized in the period in which _______ is earned.", a: ["The benefit", "The profit", "The cash", "The tax"], c: 0, r: "Accrual basis: recognize when employee provides service."},
+            {q: "Actuarial assumptions must be:", a: ["Unbiased and mutually compatible", "Secret", "Always 5%", "Changing daily"], c: 0, r: "Standard requires them to be unbiased and compatible."}
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+
+        function loadQuiz() {
+            const data = quizData[currentQ];
+            document.getElementById('qNumber').innerText = `Question ${currentQ + 1}/30`;
+            document.getElementById('questionText').innerText = data.q;
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = '';
+            
+            data.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border-2 border-slate-100 hover:bg-blue-50 transition font-medium flex items-center";
+                btn.innerHTML = `<span class="w-8 h-8 rounded bg-slate-100 flex items-center justify-center mr-3 font-bold text-xs">${String.fromCharCode(65+i)}</span> ${opt}`;
+                btn.onclick = () => checkAnswer(i);
+                optionsDiv.appendChild(btn);
+            });
+            document.getElementById('feedback').classList.add('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+        }
+
+        function checkAnswer(i) {
+            const data = quizData[currentQ];
+            const feed = document.getElementById('feedback');
+            feed.classList.remove('hidden');
+            if(i === data.c) {
+                score++;
+                feed.className = "mt-6 p-4 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-200 text-sm";
+                feed.innerHTML = `<b>✅ Correct!</b><br>${data.r}`;
+            } else {
+                feed.className = "mt-6 p-4 rounded-xl bg-rose-100 text-rose-800 border border-rose-200 text-sm";
+                feed.innerHTML = `<b>❌ Incorrect.</b><br>${data.r}`;
+            }
+            document.getElementById('scoreTracker').innerText = `Score: ${score}`;
+            document.getElementById('nextBtn').classList.remove('hidden');
+            // Disable all option buttons
+            document.querySelectorAll('#options button').forEach(b => b.disabled = true);
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if(currentQ < quizData.length) {
+                loadQuiz();
+            } else {
+                document.getElementById('quiz').innerHTML = `
+                    <div class="text-center py-10">
+                        <h2 class="text-4xl font-black mb-4">Quiz Complete!</h2>
+                        <p class="text-2xl">Your Final Score: ${score} / 30</p>
+                        <p class="mt-4 text-slate-500">${score > 25 ? 'Excellent! You are a MFRS 119 Expert.' : 'Good effort! Keep practicing.'}</p>
+                        <button onclick="location.reload()" class="mt-8 bg-blue-600 text-white px-8 py-3 rounded-full font-bold shadow-lg">RESTART APP</button>
+                    </div>
+                `;
+            }
+        }
+
+        window.onload = () => {
+            calculateEverything();
+            loadQuiz();
+        };
+    </script>
+</body>
+</html>
